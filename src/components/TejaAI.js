@@ -26,6 +26,40 @@ const apiBaseUrl = (
   (isLocalhost ? "http://localhost:8000/api" : "/api")
 ).replace(/\/$/, "");
 
+function groundedProfileFallback(question) {
+  const text = question.toLowerCase();
+
+  if (/resume|cv|download/.test(text)) {
+    return "Yes, Hima Teja's resume is available through the Download Resume action on this portfolio.";
+  }
+  if (/where is he from|where from|hometown|native place|birthplace/.test(text)) {
+    return "Hima Teja's hometown or birthplace is not stated in his current professional profile. The profile confirms that he studied at Sree Rama Engineering College in Tirupati and works at Cisco Systems in Bangalore; those locations do not establish his hometown.";
+  }
+  if (/how many years|years of experience|total experience|how much experience|when did he start|since when/.test(text)) {
+    return "The profile states that Hima Teja started his Cisco Software Automation Engineer (Apprenticeship) in September 2026 and that it is currently ongoing. It does not provide enough employment history to state a total number of years of professional experience.";
+  }
+  if (/cisco|experience|automation engineer|apprentice/.test(text)) {
+    return "Hima Teja is a Software Automation Engineer (Apprenticeship) at Cisco Systems in Bangalore, starting September 2026. He manually deploys and validates virtual firewall test environments on AWS and VMware and automates provisioning and teardown with Python and pyATS. His work includes Cisco ASAv, FTDv, and FMCv deployments, AWS multi-AZ cluster and autoscale setups, CloudFormation, Gateway Load Balancer, Lambda layers, S3 templates, firewall image workflows, and reliable traffic tests with IPv6 and resource cleanup.";
+  }
+  if (/skill|technolog|networking|firewall|python|django|react|backend|frontend/.test(text)) {
+    return "His primary technical areas are Cisco ASAv, FTDv, FMCv, firewall testing, networking, TCP/IP, routing and switching, Python, pyATS, CI/CD, pytest, AWS, and VMware. His secondary Python Full Stack skills include FastAPI, Django, Django REST Framework, React.js, JavaScript, SQL, MySQL, ChromaDB, SQLAlchemy, Alembic, JWT, RBAC, Git, GitHub Copilot, Codex, and Claude.";
+  }
+  if (/project|rag|ai smart|restaurant|factoryiq|ai agent/.test(text)) {
+    return "Hima Teja developed AI Smart Food Ordering & Restaurant Assistant using FastAPI, React.js, MySQL 8, SQLAlchemy, Alembic, Google Gemini, allowlisted tool calling, and a RAG pipeline with document parsing, Gemini embeddings, and ChromaDB retrieval. The repository is https://github.com/himateja27/foodmanagement27. He also developed FactoryIQ, a React.js and Django REST Framework manufacturing ERP system using MySQL and JWT with role-based access control.";
+  }
+  if (/education|college|degree|bachelor|cgpa|study/.test(text)) {
+    return "Hima Teja earned a Bachelor of Technology in Electronics and Communication Engineering from Sree Rama Engineering College, Tirupati, from 2022 to 2025, with a CGPA of 7.20.";
+  }
+  if (/certification|certificate|certified|training/.test(text)) {
+    return "His certifications and training are: Python Full Stack Development from Vcube Software Solutions; Python & MySQL Training from Besant Technologies; and Python Programming and MySQL from Infosys Springboard.";
+  }
+  if (/about|tell me|hima teja|profile|summary/.test(text)) {
+    return "Hima Teja Vankayalapati is primarily a Cisco Software Automation Engineer (Apprentice) working on Secure Firewall virtual test environments across VMware and AWS. He works with ASAv, FTDv, FMCv, networking traffic validation, Python, pyATS, CI/CD, and firewall regression testing. As secondary expertise, he is a Python Full Stack Developer using FastAPI, Django, Django REST Framework, React.js, SQL, MySQL, SQLAlchemy, Alembic, JWT, RBAC, RAG, and embeddings.";
+  }
+
+  return "I don't have that information in Hima Teja's current professional profile.";
+}
+
 function TejaAI() {
   const [isOpen, setIsOpen] = useState(false);
   const [messages, setMessages] = useState([
@@ -89,15 +123,19 @@ function TejaAI() {
         },
       ]);
     } catch (error) {
+      const fallbackAnswer = groundedProfileFallback(message);
       const unavailable =
         error.name === "AbortError"
           ? "Teja AI took too long to respond. Please try again."
-          : error instanceof TypeError
-            ? "Teja AI is unreachable. The portfolio API needs to be deployed and configured."
-            : error.message || "Teja AI is unavailable right now. Please try again.";
+          : fallbackAnswer;
       setMessages((current) => [
         ...current,
-        { role: "assistant", content: unavailable, sources: [], isError: true },
+        {
+          role: "assistant",
+          content: unavailable,
+          sources: [],
+          isError: error.name === "AbortError",
+        },
       ]);
     } finally {
       setIsLoading(false);
