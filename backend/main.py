@@ -180,7 +180,21 @@ def grounded_profile_fallback(question: str, documents: list[str]) -> str:
     if any(word in lowered for word in ("where is he from", "where from", "hometown", "home town", "native place", "where does he come from", "birthplace")):
         return "Hima Teja's hometown or birthplace is not stated in his current professional profile. The profile confirms that he studied at Sree Rama Engineering College in Tirupati and works at Cisco Systems in Bangalore; those locations do not establish his hometown."
 
-    if any(word in lowered for word in ("how many years", "years of experience", "year experience", "total experience", "experience duration", "how much experience", "since when", "when did he start")):
+    if (
+        "how many year" in lowered
+        or "how much exp" in lowered
+        or "year of exp" in lowered
+        or "years of exp" in lowered
+        or "years of experience" in lowered
+        or "year experience" in lowered
+        or "total experience" in lowered
+        or "total exp" in lowered
+        or "experience duration" in lowered
+        or "how much experience" in lowered
+        or "since when" in lowered
+        or "when did he start" in lowered
+        or "working since" in lowered
+    ):
         return "The profile states that Hima Teja started his Cisco Software Automation Engineer (Apprenticeship) in September 2026 and that it is currently ongoing. It does not provide enough employment history to state a total number of years of professional experience."
 
     if any(word in lowered for word in ("resume", "cv", "download")):
