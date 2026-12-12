@@ -96,6 +96,19 @@ function TejaAI() {
     ]);
     setIsLoading(true);
 
+    if (!isLocalhost && !process.env.REACT_APP_API_BASE_URL) {
+      setMessages((current) => [
+        ...current,
+        {
+          role: "assistant",
+          content: groundedProfileFallback(message),
+          sources: [],
+        },
+      ]);
+      setIsLoading(false);
+      return;
+    }
+
     try {
       const controller = new AbortController();
       const timeoutId = window.setTimeout(() => controller.abort(), 30000);
