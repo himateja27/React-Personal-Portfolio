@@ -35,7 +35,7 @@ function groundedProfileFallback(question) {
   if (/where is he from|where from|hometown|native place|birthplace/.test(text)) {
     return "Hima Teja's hometown or birthplace is not stated in his current professional profile. The profile confirms that he studied at Sree Rama Engineering College in Tirupati and works at Cisco Systems in Bangalore; those locations do not establish his hometown.";
   }
-  if (/how many year|how much exp|how much experience|years? of exp|years? of experience|total exp|total experience|experience (in )?(year|yr)|working (since|from)|when did he start|since when/.test(text)) {
+  if (/how many|how much|number of|total|years?|yrs?|exp(erience)?|tenure|career duration|working since|when did he start|since when/.test(text) && /exp(erience)?|year|years|yr|yrs|tenure|career|working|since|start|duration/.test(text)) {
     return "The profile states that Hima Teja started his Cisco Software Automation Engineer (Apprenticeship) in September 2026 and that it is currently ongoing. It does not provide enough employment history to state a total number of years of professional experience.";
   }
   if (/cisco|experience|automation engineer|apprentice/.test(text)) {
