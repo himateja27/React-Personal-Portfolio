@@ -5,13 +5,12 @@ import { FiSend } from "react-icons/fi";
 const welcomeMessage =
   "Hi! I'm Teja AI. I can help you learn about Hima Teja's professional background, Cisco experience, technical skills, projects, education, and certifications. What would you like to know?";
 
-const suggestedQuestions = [
+export const suggestedQuestions = [
   "Tell me about Hima Teja.",
-  "What is his current experience at Cisco?",
-  "What automation technologies does he work with?",
-  "Explain his AI and RAG projects.",
+  "What does he do at Cisco?",
   "What are his technical skills?",
-  "What projects has he developed?",
+  "What projects has he built?",
+  "How many certifications does he have?",
   "Can I download his resume?",
 ];
 
@@ -26,7 +25,7 @@ const apiBaseUrl = (
   (isLocalhost ? "http://localhost:8000/api" : "/api")
 ).replace(/\/$/, "");
 
-function groundedProfileFallback(question) {
+export function groundedProfileFallback(question) {
   const text = question.toLowerCase();
 
   if (/resume|cv|download/.test(text)) {
@@ -50,7 +49,13 @@ function groundedProfileFallback(question) {
   if (/education|college|degree|bachelor|cgpa|study/.test(text)) {
     return "Hima Teja earned a Bachelor of Technology in Electronics and Communication Engineering from Sree Rama Engineering College, Tirupati, from 2022 to 2025, with a CGPA of 7.20.";
   }
-  if (/certification|certificate|certified|training/.test(text)) {
+  if (/how many|number of|total/.test(text) && /certif|certificate|certificates|certs/.test(text)) {
+    return "Hima Teja has 3 certifications.";
+  }
+  if (/certif|certificate|certificates|certs|training/.test(text)) {
+    if (/list|what cert|which cert|organizations|providers|completed/.test(text)) {
+      return "Hima Teja has 3 certifications: Python Full Stack Development — Vcube Software Solutions; Python & MySQL Training — Besant Technologies; Python Programming and MySQL — Infosys Springboard.";
+    }
     return "His certifications and training are: Python Full Stack Development from Vcube Software Solutions; Python & MySQL Training from Besant Technologies; and Python Programming and MySQL from Infosys Springboard.";
   }
   if (/about|tell me|hima teja|profile|summary/.test(text)) {

@@ -37,3 +37,22 @@ Certifications
 Python Full Stack Development - Vcube Software Solutions.
 Python & MySQL Training - Besant Technologies.
 Python Programming and MySQL - Infosys Springboard.
+Hima Teja has 3 certifications.
+
+Frequently Asked Profile Facts
+About and career: Hima Teja is primarily a Cisco Software Automation Engineer (Apprentice) and also develops Python Full Stack applications.
+Cisco start: The Cisco Software Automation Engineer (Apprenticeship) began in September 2026 and is ongoing.
+Cisco work: Deploy and validate Cisco Secure Firewall virtual test environments across AWS and VMware; automate provisioning and teardown; develop pyATS functional and regression tests; generate traffic; verify allowed and blocked firewall behavior; improve reliability with IPv6 coverage, cluster polling, boot diagnostics, and cleanup.
+Virtual firewall platforms: ASAv (Adaptive Security Appliance Virtual), FTDv (Firepower Threat Defense Virtual), and FMCv (Firepower Management Center Virtual).
+AWS automation: CloudFormation, AWS multi-AZ cluster and autoscale deployments, Gateway Load Balancer, Lambda layers, S3-hosted templates, infrastructure and firewall image workflows, snapshots, UEFI/Secure Boot, deployment delays, and capacity errors.
+Firewall testing: pyATS tests generate network traffic and validate firewall behavior, including allowed and blocked traffic flows. AWS and VMware deployment validation includes setup, registration, readiness, boot, traffic behavior, cleanup, and failure diagnostics.
+Tools: Python, pyATS, Cisco ASAv, FTDv, FMCv, AWS, VMware, CloudFormation, Gateway Load Balancer, Lambda, S3, CI/CD, Git, GitHub Copilot, Codex, Claude, pytest, and Postman.
+Programming skills: Python, JavaScript, SQL.
+Backend skills: FastAPI, Django, Django REST Framework, REST APIs, SQLAlchemy, Alembic, JWT, and RBAC.
+Frontend skills: React.js, HTML5, and CSS3.
+Databases: MySQL and ChromaDB.
+AI skills: AI agents, tool calling, RAG, embeddings, Google Gemini API, and OpenAI API.
+AI Smart Food Ordering project: FastAPI, React.js, MySQL 8, Google Gemini, allowlisted tool calling, persisted order proposals with confirm/reject approval, RAG, document parsing and chunking, Gemini embeddings, ChromaDB, role-based access control, owner checks, Argon2 password hashing, idempotency keys, secure ordering workflows, pytest, mocked AI calls, and MySQL concurrency overselling prevention. Repository: https://github.com/himateja27/foodmanagement27.
+FactoryIQ project: React.js, Django REST Framework, MySQL, JWT, role-based access control, production tracking, inventory management, and quality assurance workflows.
+Education: Sree Rama Engineering College, Tirupati. Bachelor of Technology in Electronics and Communication Engineering, 2022-2025, CGPA 7.20.
+Resume: The resume is available through the portfolio Download Resume action and the existing PDF path public/media/HimaTeja-FullStackDev (9).pdf.

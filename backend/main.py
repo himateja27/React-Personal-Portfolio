@@ -202,7 +202,16 @@ def grounded_profile_fallback(question: str, documents: list[str]) -> str:
     if any(word in lowered for word in ("education", "college", "degree", "bachelor", "cgpa", "study")):
         return "Hima Teja earned a Bachelor of Technology in Electronics and Communication Engineering from Sree Rama Engineering College, Tirupati, from 2022 to 2025, with a CGPA of 7.20."
 
-    if any(word in lowered for word in ("certification", "certificate", "certified", "training")):
+    has_cert_count_question = (
+        any(word in lowered for word in ("how many", "number of", "total"))
+        and any(word in lowered for word in ("certification", "certificate", "certificates", "certs"))
+    )
+    if has_cert_count_question:
+        return "Hima Teja has 3 certifications."
+
+    if any(word in lowered for word in ("certification", "certificate", "certificates", "certs", "certified", "training")):
+        if any(word in lowered for word in ("list", "what cert", "which cert", "organizations", "providers", "completed")):
+            return "Hima Teja has 3 certifications: Python Full Stack Development — Vcube Software Solutions; Python & MySQL Training — Besant Technologies; Python Programming and MySQL — Infosys Springboard."
         return "His certifications and training are: Python Full Stack Development from Vcube Software Solutions; Python & MySQL Training from Besant Technologies; and Python Programming and MySQL from Infosys Springboard."
 
     if any(word in lowered for word in ("about", "tell me", "himself", "hima teja", "profile", "summary")):
