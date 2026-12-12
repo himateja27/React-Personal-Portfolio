@@ -140,11 +140,27 @@ The ingestion command extracts PDF text, chunks it, records document/section/pag
 npm run build
 ```
 
-Deploy `build/` to Vercel, Netlify, or another static host. Set `REACT_APP_API_BASE_URL` to the deployed FastAPI `/api` base before building. Configure the static host to return `index.html` for React Router routes.
+Deploy `build/` to Vercel, Netlify, or another static host. Set `REACT_APP_API_BASE_URL` to the deployed FastAPI `/api` base before building; this is required outside local development. The frontend no longer falls back to `localhost` on HTTPS deployments. Configure the static host to return `index.html` for React Router routes.
+
+Example Vercel environment variable:
+
+```text
+REACT_APP_API_BASE_URL=https://YOUR-BACKEND-HOST/api
+```
+
+After changing a CRA build-time variable, rebuild and redeploy the frontend.
 
 ### Backend
 
-Deploy `backend/` to a Python host that supports persistent storage, for example a container service or managed FastAPI platform. Set environment variables in the host secret manager, mount or configure persistent disk for ChromaDB, upload the approved resume PDF, run ingestion after deployment, and restrict the admin key to server operators.
+Deploy `backend/` to a Python host, for example Render using the included `render.yaml` Blueprint. Set `GROQ_API_KEY` and `ADMIN_INGEST_KEY` in the host secret manager, set `CORS_ORIGINS` to the exact frontend origin, and keep `CHROMA_PERSIST_DIRECTORY` writable. The Render start command ingests the approved profile and resume before starting FastAPI, so the ephemeral index is rebuilt at process startup.
+
+After Render provides the backend URL, set this Vercel build-time environment variable:
+
+```text
+REACT_APP_API_BASE_URL=https://YOUR-RENDER-SERVICE/api
+```
+
+Redeploy Vercel after setting it. Do not use `/api` unless Vercel has a rewrite or serverless proxy configured for the separate FastAPI service.
 
 Configure `CORS_ORIGINS` with the exact deployed frontend origin. In the deployment host, add `GROQ_API_KEY`, `GROQ_MODEL`, `GROQ_TIMEOUT_SECONDS`, and `ADMIN_INGEST_KEY` as server-side secrets. Do not configure them with `REACT_APP_*` names or place them in source files. If embeddings use OpenAI-compatible embeddings, add `EMBEDDING_API_KEY` as a separate server-side secret.
 

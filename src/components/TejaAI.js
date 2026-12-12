@@ -17,8 +17,13 @@ const suggestedQuestions = [
 
 const resumeUrl =
   process.env.PUBLIC_URL + "/media/HimaTeja-FullStackDev (9).pdf";
+const isLocalhost =
+  window.location.hostname === "localhost" ||
+  window.location.hostname === "127.0.0.1";
+
 const apiBaseUrl = (
-  process.env.REACT_APP_API_BASE_URL || "http://localhost:8000/api"
+  process.env.REACT_APP_API_BASE_URL ||
+  (isLocalhost ? "http://localhost:8000/api" : "/api")
 ).replace(/\/$/, "");
 
 function TejaAI() {
@@ -87,7 +92,9 @@ function TejaAI() {
       const unavailable =
         error.name === "AbortError"
           ? "Teja AI took too long to respond. Please try again."
-          : error.message || "Teja AI is unavailable right now. Please try again.";
+          : error instanceof TypeError
+            ? "Teja AI is unreachable. The portfolio API needs to be deployed and configured."
+            : error.message || "Teja AI is unavailable right now. Please try again.";
       setMessages((current) => [
         ...current,
         { role: "assistant", content: unavailable, sources: [], isError: true },
