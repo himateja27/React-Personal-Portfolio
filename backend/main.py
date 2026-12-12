@@ -196,6 +196,15 @@ def grounded_profile_fallback(question: str, documents: list[str]) -> str:
     if any(word in lowered for word in ("skill", "technologies", "technology", "automation", "python", "networking", "firewall", "backend", "frontend")):
         return "His primary technical areas are Cisco ASAv, FTDv, FMCv, firewall testing, networking, TCP/IP, routing and switching, Python, pyATS, CI/CD, pytest, AWS, and VMware. His secondary Python Full Stack skills include FastAPI, Django, Django REST Framework, React.js, JavaScript, SQL, MySQL, ChromaDB, SQLAlchemy, Alembic, JWT, RBAC, Git, GitHub Copilot, Codex, and Claude."
 
+    if "freelance" in lowered and any(word in lowered for word in ("ai smart", "factoryiq", "food ordering", "restaurant assistant", "manufacturing erp")):
+        return "Hima Teja's profile lists these projects, but it doesn't specify whether they were freelance work."
+
+    if any(word in lowered for word in ("freelance", "client project", "projects for clients", "build for clients", "built for clients", "developed for clients", "work for clients")):
+        return "Hima Teja has confirmed freelance client projects: Crown Home Spaces - Luxury Interiors & Construction and Fighters Combat Academy. Crown Home Spaces used React.js, Vite, Tailwind CSS, Framer Motion, GSAP, React Router DOM, and Swiper.js. Fighters Combat Academy used React.js, Vite, Tailwind CSS, Framer Motion, and Swiper.js."
+
+    if any(word in lowered for word in ("personal project", "personal projects", "made personally", "built personally")):
+        return "Hima Teja's profile lists AI Smart Food Ordering & Restaurant Assistant and FactoryIQ, but it doesn't specify whether they were personal projects. The confirmed freelance projects are Crown Home Spaces and Fighters Combat Academy."
+
     if any(word in lowered for word in ("project", "projects", "rag", "ai smart", "factoryiq", "ai agent")):
         return "Hima Teja developed AI Smart Food Ordering & Restaurant Assistant using FastAPI, React.js, MySQL 8, SQLAlchemy, Alembic, Google Gemini, allowlisted tool calling, and a RAG pipeline with document parsing, Gemini embeddings, and ChromaDB retrieval. The repository is https://github.com/himateja27/foodmanagement27. The platform includes confirm/reject order approval, role-based access control, Argon2 password hashing, idempotency keys, and MySQL concurrency validation to prevent overselling. He also developed FactoryIQ, a React.js and Django REST Framework manufacturing ERP system using MySQL and JWT with role-based access control."
 

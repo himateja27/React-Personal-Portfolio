@@ -30,6 +30,8 @@ Bachelor of Technology - Electronics and Communication Engineering.
 2022-2025. CGPA: 7.20.
 
 Projects
+Project categories: AI Smart Food Ordering & Restaurant Assistant — category not specified; FactoryIQ — category not specified; Crown Home Spaces — freelance; Fighters Combat Academy — freelance.
+Do not infer that AI Smart Food Ordering & Restaurant Assistant or FactoryIQ are freelance, personal, academic, or other-category projects. They remain category not specified until Hima Teja confirms a category.
 AI Smart Food Ordering & Restaurant Assistant: GitHub repository https://github.com/himateja27/foodmanagement27. Full-stack restaurant ordering platform with FastAPI, React.js, MySQL 8, SQLAlchemy, and Alembic migrations in a layered router-service-repository architecture. AI agent powered by Google Gemini with allowlisted tool calling for live menu and availability lookups. Persisted order proposals require explicit user approval before an order is placed or cancelled. RAG pipeline includes document upload, parsing, chunking, Gemini embeddings, and ChromaDB retrieval with source citations. Security includes role-based access control, owner-level checks, Argon2 password hashing, and idempotency keys for safe order retries. Workflows include menu search, order placement, status tracking, and menu management with OpenAPI documentation. Validated with pytest, mocked AI calls, and a MySQL concurrency test preventing overselling. Built with GitHub Copilot.
 FactoryIQ - Manufacturing ERP System: React.js, Django REST Framework, MySQL, JWT. Role-based access control. Production tracking, inventory management, and quality assurance workflows.
 
@@ -38,6 +40,9 @@ Python Full Stack Development - Vcube Software Solutions.
 Python & MySQL Training - Besant Technologies.
 Python Programming and MySQL - Infosys Springboard.
 Hima Teja has 3 certifications.
+
+Freelance project category confirmation: Crown Home Spaces and Fighters Combat Academy are explicitly listed on the approved portfolio's Freelance Client Projects page. Their technologies: Crown Home Spaces uses React.js, Vite, Tailwind CSS, Framer Motion, GSAP, React Router DOM, and Swiper.js. Fighters Combat Academy uses React.js, Vite, Tailwind CSS, Framer Motion, and Swiper.js. Both are confirmed as freelance client projects.
+AI Smart Food Ordering & Restaurant Assistant and FactoryIQ do not have confirmed freelance, personal, academic, or other project-category statuses in the approved profile.
 
 Frequently Asked Profile Facts
 About and career: Hima Teja is primarily a Cisco Software Automation Engineer (Apprentice) and also develops Python Full Stack applications.

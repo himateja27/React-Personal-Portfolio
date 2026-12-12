@@ -43,6 +43,15 @@ export function groundedProfileFallback(question) {
   if (/skill|technolog|networking|firewall|python|django|react|backend|frontend/.test(text)) {
     return "His primary technical areas are Cisco ASAv, FTDv, FMCv, firewall testing, networking, TCP/IP, routing and switching, Python, pyATS, CI/CD, pytest, AWS, and VMware. His secondary Python Full Stack skills include FastAPI, Django, Django REST Framework, React.js, JavaScript, SQL, MySQL, ChromaDB, SQLAlchemy, Alembic, JWT, RBAC, Git, GitHub Copilot, Codex, and Claude.";
   }
+  if (/freelance/.test(text) && /(ai smart|factoryiq|food ordering|restaurant assistant|manufacturing erp)/.test(text)) {
+    return "Hima Teja's profile lists these projects, but it doesn't specify whether they were freelance work.";
+  }
+  if (/freelance|client project|projects for clients|build for clients|built for clients|developed for clients|work for clients/.test(text)) {
+    return "Hima Teja has confirmed freelance client projects: Crown Home Spaces — Luxury Interiors & Construction and Fighters Combat Academy. Crown Home Spaces used React.js, Vite, Tailwind CSS, Framer Motion, GSAP, React Router DOM, and Swiper.js. Fighters Combat Academy used React.js, Vite, Tailwind CSS, Framer Motion, and Swiper.js.";
+  }
+  if (/personal project|personal projects|made personally|built personally/.test(text)) {
+    return "Hima Teja's profile lists AI Smart Food Ordering & Restaurant Assistant and FactoryIQ, but it doesn't specify whether they were personal projects. The confirmed freelance projects are Crown Home Spaces and Fighters Combat Academy.";
+  }
   if (/project|rag|ai smart|restaurant|factoryiq|ai agent/.test(text)) {
     return "Hima Teja developed AI Smart Food Ordering & Restaurant Assistant using FastAPI, React.js, MySQL 8, SQLAlchemy, Alembic, Google Gemini, allowlisted tool calling, and a RAG pipeline with document parsing, Gemini embeddings, and ChromaDB retrieval. The repository is https://github.com/himateja27/foodmanagement27. He also developed FactoryIQ, a React.js and Django REST Framework manufacturing ERP system using MySQL and JWT with role-based access control.";
   }

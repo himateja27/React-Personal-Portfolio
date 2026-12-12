@@ -27,6 +27,15 @@ test("shows only six mixed-category suggested questions", () => {
   ]));
 });
 
+test("does not infer freelance or personal project categories", () => {
+  expect(groundedProfileFallback("Are the AI Smart Food Ordering and FactoryIQ projects freelance?")).toBe(
+    "Hima Teja's profile lists these projects, but it doesn't specify whether they were freelance work."
+  );
+  expect(groundedProfileFallback("What freelance projects has Hima worked on?")).toContain("Crown Home Spaces");
+  expect(groundedProfileFallback("Which projects did he build for clients?")).toContain("Fighters Combat Academy");
+  expect(groundedProfileFallback("What personal projects has he made?")).toContain("doesn't specify whether they were personal projects");
+});
+
 test("answers tenure and certification shorthand without inventing facts", () => {
   expect(groundedProfileFallback("how many year of exp")).toContain("September 2026");
   expect(groundedProfileFallback("How many certificates?")).toBe("Hima Teja has 3 certifications.");
