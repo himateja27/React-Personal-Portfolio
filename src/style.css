@@ -1726,3 +1726,405 @@ body.light-theme .experience-highlights li {
     padding: 1.5rem;
   }
 }
+
+.experience-section {
+  min-height: 100vh;
+  padding: 100px 0 80px;
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+}
+
+.experience-content {
+  text-align: center;
+}
+
+.experience-card {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 2rem;
+  text-align: left;
+  background: rgba(30, 41, 59, 0.72);
+  border: 1px solid rgba(56, 189, 248, 0.16);
+  border-radius: 8px;
+  box-shadow: 0 18px 50px rgba(2, 6, 23, 0.24);
+}
+
+.experience-header h3 {
+  margin-bottom: 0.75rem;
+  color: var(--text);
+  font-size: 1.5rem;
+}
+
+.experience-meta {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+  color: var(--secondary);
+}
+
+.experience-meta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.experience-summary {
+  margin: 0 0 1.25rem;
+  padding: 0.9rem 1rem;
+  border-left: 3px solid var(--accent);
+  color: var(--secondary);
+  background: rgba(56, 189, 248, 0.06);
+}
+
+.experience-highlights {
+  list-style: none;
+  margin: 0 0 1.5rem;
+  padding: 0;
+}
+
+.experience-highlights li {
+  position: relative;
+  margin-bottom: 0.75rem;
+  padding-left: 1.5rem;
+  color: var(--secondary);
+}
+
+.experience-highlights li::before {
+  content: "▹";
+  position: absolute;
+  left: 0;
+  color: var(--accent);
+}
+
+.experience-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.experience-tags span {
+  padding: 0.35rem 0.7rem;
+  border: 1px solid rgba(56, 189, 248, 0.28);
+  border-radius: 999px;
+  color: var(--accent);
+  background: rgba(56, 189, 248, 0.08);
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.teja-ai {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  z-index: 1200;
+}
+
+.teja-ai-launcher,
+.teja-ai-icon-button,
+.teja-ai-feedback button,
+.teja-ai-suggestions button,
+.teja-ai-footer button {
+  cursor: pointer;
+}
+
+.teja-ai-launcher {
+  width: 56px;
+  height: 56px;
+  border: 1px solid rgba(56, 189, 248, 0.5);
+  border-radius: 50%;
+  color: #ffffff;
+  background: #0f172a;
+  box-shadow: 0 10px 30px rgba(2, 6, 23, 0.42);
+  display: grid;
+  place-items: center;
+  font-size: 1.45rem;
+}
+
+.teja-ai-launcher:hover,
+.teja-ai-launcher:focus-visible {
+  border-color: var(--accent);
+  box-shadow: 0 10px 30px rgba(56, 189, 248, 0.24);
+}
+
+.teja-ai-panel {
+  width: min(390px, calc(100vw - 32px));
+  height: min(620px, calc(100vh - 120px));
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  overflow: hidden;
+  border: 1px solid rgba(56, 189, 248, 0.24);
+  border-radius: 8px;
+  background: #0f172a;
+  box-shadow: 0 20px 60px rgba(2, 6, 23, 0.55);
+}
+
+.teja-ai-header {
+  min-height: 58px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem 0.75rem 0.75rem 1rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.teja-ai-header > div {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.teja-ai-header h2 {
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+.teja-ai-status {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #22c55e;
+  box-shadow: 0 0 10px rgba(34, 197, 94, 0.65);
+}
+
+.teja-ai-icon-button {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  color: var(--secondary);
+  background: transparent;
+  font-size: 1.1rem;
+}
+
+.teja-ai-messages {
+  overflow-y: auto;
+  padding: 1rem;
+}
+
+.teja-ai-message {
+  max-width: 88%;
+  margin-bottom: 0.75rem;
+  padding: 0.75rem;
+  border-radius: 8px;
+  line-height: 1.45;
+  font-size: 0.9rem;
+}
+
+.teja-ai-message p {
+  margin: 0;
+}
+
+.teja-ai-message-assistant {
+  margin-right: auto;
+  color: var(--secondary);
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+}
+
+.teja-ai-message-user {
+  margin-left: auto;
+  color: #ffffff;
+  background: #175b78;
+}
+
+.teja-ai-message-error {
+  border-color: rgba(248, 113, 113, 0.5);
+}
+
+.teja-ai-sources {
+  display: grid;
+  gap: 0.15rem;
+  margin-top: 0.65rem;
+  padding-top: 0.55rem;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+
+.teja-ai-suggestions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.45rem;
+  margin-top: 0.25rem;
+}
+
+.teja-ai-suggestions button {
+  min-height: 44px;
+  padding: 0.55rem;
+  text-align: left;
+  border: 1px solid rgba(56, 189, 248, 0.24);
+  border-radius: 6px;
+  color: var(--secondary);
+  background: transparent;
+  font-size: 0.78rem;
+}
+
+.teja-ai-feedback {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-top: 0.55rem;
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+
+.teja-ai-feedback button {
+  min-width: 38px;
+  min-height: 30px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  color: var(--secondary);
+  background: transparent;
+}
+
+.teja-ai-feedback button[aria-pressed="true"] {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.teja-ai-loading {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+.teja-ai-loading span {
+  width: 12px;
+  height: 12px;
+  border: 2px solid rgba(56, 189, 248, 0.25);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+.teja-ai-footer {
+  padding: 0.65rem;
+  border-top: 1px solid var(--border);
+}
+
+.teja-ai-footer > a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin: 0 0 0.55rem 0.25rem;
+  color: var(--accent);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.teja-ai-footer form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 44px;
+  gap: 0.5rem;
+}
+
+.teja-ai-footer input {
+  width: 100%;
+  min-height: 44px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  outline: none;
+  padding: 0 0.75rem;
+  color: var(--text);
+  background: var(--surface);
+}
+
+.teja-ai-footer input:focus {
+  border-color: var(--accent);
+}
+
+.teja-ai-footer button {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 6px;
+  color: #ffffff;
+  background: #175b78;
+}
+
+.teja-ai-footer button:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+body.light-theme .experience-section {
+  background: #f5f7ff;
+}
+
+body.light-theme .experience-card {
+  background: #ffffff;
+  border-color: rgba(15, 23, 42, 0.08);
+}
+
+body.light-theme .teja-ai-panel {
+  background: #ffffff;
+}
+
+body.light-theme .teja-ai-launcher {
+  background: #6b46ff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .teja-ai-loading span {
+    animation: none;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+@media (max-width: 575px) {
+  .experience-section {
+    padding: 86px 0 60px;
+  }
+
+  .experience-card {
+    padding: 1.25rem;
+  }
+
+  .experience-meta {
+    display: grid;
+  }
+
+  .teja-ai {
+    right: 12px;
+    bottom: 12px;
+  }
+
+  .teja-ai-launcher {
+    width: 52px;
+    height: 52px;
+  }
+
+  .teja-ai-panel {
+    position: fixed;
+    right: 8px;
+    bottom: 8px;
+    width: calc(100vw - 16px);
+    height: min(560px, calc(100vh - 16px));
+  }
+
+  .teja-ai-suggestions {
+    grid-template-columns: 1fr;
+  }
+}

@@ -12,6 +12,7 @@ function Footer() {
     { to: "/about", label: "About" },
     { to: "/project", label: "Projects" },
     { to: "/freelance", label: "Freelance" },
+    { to: "/experience", label: "Experience" },
     { to: "/resume", label: "Resume" },
     { to: "/internship", label: "Internship" },
     { to: "/certifications", label: "Certifications" },
@@ -24,10 +25,11 @@ function Footer() {
           <Col lg={4} md={6}>
             <div className="footer-brand-block">
               <h4>HIMA TEJA VANKAYALAPATI</h4>
-              <p className="footer-tagline">Python Full Stack Developer</p>
+              <p className="footer-tagline">Cisco Software Automation Engineer · Networking & Security</p>
               <p className="footer-bio">
-                Django · DRF · React.js · MySQL — building secure, scalable web
-                applications for real-world products.
+                Python · pyATS · Cisco firewalls · ASAv · FTDv · FMCv · AWS · VMware —
+                deploying secure network test environments. Secondary: Django · DRF ·
+                FastAPI · React.js · MySQL.
               </p>
             </div>
           </Col>

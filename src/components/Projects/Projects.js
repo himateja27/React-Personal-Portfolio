@@ -5,6 +5,20 @@ import Particle from "../Particle";
 
 const projects = [
   {
+    title: "AI Smart Food Ordering & Restaurant Assistant",
+    description:
+      "A full-stack restaurant ordering platform built with FastAPI, React.js, MySQL 8, SQLAlchemy, and Alembic migrations in a layered router–service–repository architecture.",
+    features: [
+      "AI agent using Google Gemini with allowlisted tool calling and explicit confirm/reject order approval gates",
+      "RAG pipeline with document upload, parsing, chunking, Gemini embeddings, ChromaDB retrieval, and source citations",
+      "Role-based access control, owner-level checks, Argon2 password hashing, and idempotency keys for safe retries",
+      "Customer and admin workflows for menu search, order placement, status tracking, and menu management",
+      "Validated with pytest, mocked AI calls, and a MySQL concurrency test preventing overselling",
+      "Developed with assistance from GitHub Copilot",
+    ],
+    repoLink: "https://github.com/himateja27/foodmanagement27",
+  },
+  {
     title: "Bus Ticket Booking System",
     description:
       "A comprehensive bus booking platform with secure authentication, role-based access control, booking workflows, and seat allocation management.",

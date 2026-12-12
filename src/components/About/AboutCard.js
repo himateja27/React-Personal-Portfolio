@@ -9,19 +9,24 @@ function AboutCard() {
           HIMA TEJA VANKAYALAPATI
         </Card.Title>
         <Card.Subtitle className="profile-card-role">
-          Python Full Stack Developer
+          Cisco Software Automation Engineer · Networking & Security
         </Card.Subtitle>
         <Card.Text className="profile-card-text">
-          I design and deliver scalable Django applications, REST APIs with DRF,
-          JWT authentication and responsive React.js interfaces backed by MySQL.
-          I focus on production-ready systems, secure architecture, and strong
-          Agile execution.
+          I work on Cisco Secure Firewall virtual test environments across AWS
+          and VMware, automating ASAv, FTDv, FMCv, and network traffic validation.
+          I also build Python Full Stack applications with FastAPI, Django,
+          Django REST Framework, SQLAlchemy, Alembic, REST APIs, JWT, RBAC,
+          React.js, JavaScript, HTML5, CSS3, MySQL, RAG, embeddings, and ChromaDB.
         </Card.Text>
         <ul className="about-highlights-card">
-          <li>Full-stack web applications with Django, DRF and React.</li>
-          <li>Secure API design, JWT authorization and RBAC.</li>
-          <li>MySQL optimization, database design and query performance.</li>
-          <li>Agile workflows, debugging and production readiness.</li>
+          <li>Cisco firewall deployment and end-to-end environment validation.</li>
+          <li>Python and pyATS functional and regression testing.</li>
+          <li>Networking traffic validation for allowed and blocked flows.</li>
+          <li>CI/CD regression checks across AWS and VMware.</li>
+          <li>Python Full Stack: FastAPI, Django, DRF, and REST APIs.</li>
+          <li>Backend data: SQLAlchemy, Alembic, MySQL, JWT, and RBAC.</li>
+          <li>Frontend: React.js, JavaScript, HTML5, and CSS3.</li>
+          <li>GenAI: RAG, embeddings, ChromaDB, and tool calling.</li>
         </ul>
       </Card.Body>
     </Card>

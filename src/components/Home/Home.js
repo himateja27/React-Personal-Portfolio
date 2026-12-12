@@ -27,7 +27,7 @@ function Home() {
                   />
                 </div>
                 <p className="hero-profile-name">Hima Teja Vankayalapati</p>
-                <p className="hero-profile-role">Python Full Stack Developer</p>
+                <p className="hero-profile-role">Cisco Software Automation Engineer · Networking & Firewall Automation</p>
                 <span className="hero-status">Open to full-time opportunities</span>
               </div>
             </Col>
@@ -35,19 +35,21 @@ function Home() {
             <Col lg={7} md={12} className="hero-content-col">
               <span className="hero-badge">Portfolio · 2026</span>
               <h1 className="hero-title">
-                Building scalable web apps with{" "}
-                <span className="hero-title-accent">Django & React</span>
+                Automating Cisco firewall testing across{" "}
+                <span className="hero-title-accent">AWS & VMware</span>
               </h1>
               <div className="dynamic-role">
                 <TypeAnimation
                   sequence={[
+                    "Cisco Software Automation Engineer",
+                    2200,
+                    "pyATS & Firewall Test Automation",
+                    2200,
+                    "Networking & Security",
+                    2200,
                     "Python Full Stack Developer",
                     2200,
-                    "Django REST API Engineer",
-                    2200,
-                    "React.js Frontend Developer",
-                    2200,
-                    "Backend & Database Specialist",
+                    "Django & React.js",
                     2200,
                   ]}
                   wrapper="span"
@@ -57,9 +59,15 @@ function Home() {
                 />
               </div>
               <p className="hero-lead">
-                I design secure, production-ready systems using Django, DRF,
-                React.js, and MySQL — from REST APIs and JWT authentication to
-                responsive user interfaces teams can ship with confidence.
+                I work on Cisco Secure Firewall virtual test environments,
+                deploying ASAv, FTDv, and FMCv across VMware and AWS. I write
+                Python and pyATS tests, generate network traffic, validate
+                allowed and blocked flows, and automate firewall regression
+                checks through CI/CD pipelines. As secondary full-stack expertise,
+                I develop Python applications using FastAPI, Django, Django REST
+                Framework, SQLAlchemy, Alembic, REST APIs, JWT authentication,
+                RBAC, React.js, HTML5, CSS3, JavaScript, MySQL, ChromaDB, RAG,
+                and embeddings.
               </p>
 
               <div className="hero-cta-row">

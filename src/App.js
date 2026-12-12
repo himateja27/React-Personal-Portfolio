@@ -9,6 +9,8 @@ import Footer from "./components/Footer";
 import Resume from "./components/Resume/ResumeNew";
 import Internship from "./components/Internship";
 import Certifications from "./components/Certifications";
+import Experience from "./components/Experience";
+import TejaAI from "./components/TejaAI";
 import {
   BrowserRouter as Router,
   Route,
@@ -45,8 +47,10 @@ function App() {
           <Route path="/resume" element={<Resume />} />
           <Route path="/internship" element={<Internship />} />
           <Route path="/certifications" element={<Certifications />} />
+          <Route path="/experience" element={<Experience />} />
           <Route path="*" element={<Navigate to="/" />} />
         </Routes>
+        <TejaAI />
         <Footer />
       </div>
     </Router>

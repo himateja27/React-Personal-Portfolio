@@ -33,29 +33,25 @@ function About() {
           <Col xl={7} lg={12} className="about-intro">
             <h2 className="section-heading text-start">Professional Summary</h2>
             <p className="section-text">
-              I am a Python Full Stack Developer with proven experience
-              implementing Django and Django REST Framework applications for
-              scalable enterprises. I build backend architecture, secure REST
-              APIs, JWT authentication, and React-based frontend interfaces that
-              support production-ready systems.
+              I am a Cisco Software Automation Engineer (Apprentice) working on
+              Secure Firewall virtual test environments across VMware and AWS.
+              I deploy ASAv, FTDv, and FMCv setups, write Python and pyATS tests,
+              validate networking traffic flows, and automate firewall build
+              regressions through CI/CD. My secondary Python Full Stack expertise
+              includes FastAPI, Django, Django REST Framework, REST APIs,
+              SQLAlchemy, Alembic, JWT, RBAC, React.js, JavaScript, HTML5, CSS3,
+              MySQL, ChromaDB, RAG, embeddings, AI agents, and tool calling.
             </p>
             <ul className="about-highlights">
-              <li>
-                Backend architecture and REST API development with Django.
-              </li>
-              <li>
-                JWT authentication, RBAC, token security and API authorization.
-              </li>
-              <li>
-                React.js frontend development for responsive user experiences.
-              </li>
-              <li>
-                MySQL schema design, optimization and scalable data workflows.
-              </li>
-              <li>
-                Agile development, debugging, SDLC practices and deployment
-                readiness.
-              </li>
+              <li>Cisco ASAv, FTDv, FMCv, and firewall environment deployment.</li>
+              <li>Python and pyATS functional and regression test development.</li>
+              <li>Networking validation for allowed and blocked traffic flows.</li>
+              <li>AWS and VMware virtual infrastructure testing.</li>
+              <li>CI/CD automation, debugging, and firewall build validation.</li>
+              <li>Python Full Stack: Python and SQL across FastAPI, Django, DRF, and REST APIs.</li>
+              <li>Backend architecture: SQLAlchemy, Alembic, JWT, RBAC, and MySQL.</li>
+              <li>Frontend: React.js, JavaScript, HTML5, and CSS3.</li>
+              <li>GenAI: RAG, embeddings, ChromaDB, AI agents, and allowlisted tool calling.</li>
             </ul>
           </Col>
           <Col xl={5} lg={12} className="about-card-column">
@@ -125,7 +121,8 @@ function About() {
             <h2 className="section-heading">GitHub Profile</h2>
             <p className="section-text">
               Explore my GitHub repositories and contribution activity for
-              Python, Django REST Framework, React.js and MySQL projects.
+              Python, pyATS, Cisco firewall automation, networking, AWS, VMware,
+              and full-stack development projects.
             </p>
             <Github />
           </Col>
@@ -137,8 +134,8 @@ function About() {
           <Col lg={5} md={12} className="contact-panel">
             <h2 className="section-heading">Contact</h2>
             <p className="section-text">
-              Reach out by email or phone for Python Full Stack roles,
-              backend systems, API development, or portfolio project work.
+              Reach out by email or phone for Cisco automation, firewall testing,
+              networking, cloud virtualization, or software development roles.
             </p>
             <div className="contact-cards">
               <div className="contact-card">

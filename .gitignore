@@ -27,3 +27,11 @@ yarn-error.log*
 
 Server/node_modules
 Server/config.js
+
+# Python backend
+__pycache__/
+*.py[cod]
+backend/.env
+backend/chroma/
+backend/.venv/
+.venv/

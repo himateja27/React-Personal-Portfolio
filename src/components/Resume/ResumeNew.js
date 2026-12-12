@@ -34,8 +34,9 @@ function ResumeNew() {
         <div className="section-header">
           <h2 className="section-heading">Resume</h2>
           <p className="section-text">
-            A summary of my Python Full Stack development experience,
-            certifications, and project accomplishments.
+            A summary of my Cisco firewall automation, networking, cloud,
+            software testing, Python, full-stack development, certifications,
+            and project experience.
           </p>
         </div>
 
@@ -68,27 +69,28 @@ function ResumeNew() {
 
         <Row className="resume-keypoints g-4">
           <Col md={4} className="resume-card">
-            <h4>Backend</h4>
+            <h4>Network & Firewall Automation</h4>
             <ul>
-              <li>Django & Django REST Framework</li>
-              <li>RESTful API design</li>
-              <li>JWT & token authentication</li>
+              <li>Cisco ASAv, FTDv and FMCv</li>
+              <li>Python and pyATS test automation</li>
+              <li>AWS and VMware test environments</li>
             </ul>
           </Col>
           <Col md={4} className="resume-card">
-            <h4>Frontend</h4>
+            <h4>Testing & Full-Stack Development</h4>
             <ul>
-              <li>React.js and component design</li>
-              <li>Responsive UI & accessibility</li>
-              <li>State management and performance</li>
+              <li>Functional and firewall regression validation</li>
+              <li>CI/CD build and traffic behavior checks</li>
+              <li>Secondary: FastAPI, Django, DRF, REST APIs, SQLAlchemy, Alembic</li>
+              <li>React.js, JavaScript, HTML5, CSS3, MySQL, JWT, and RBAC</li>
             </ul>
           </Col>
           <Col md={4} className="resume-card">
             <h4>Projects</h4>
             <ul>
-              <li>Bus Ticket Booking System</li>
+              <li>AI Smart Food Ordering & Restaurant Assistant</li>
               <li>FactoryIQ Manufacturing ERP</li>
-              <li>LangChain Document Q&A Bot</li>
+              <li>Bus Ticket Booking System</li>
               <li>Personal Portfolio Website</li>
             </ul>
           </Col>

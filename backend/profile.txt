@@ -1,0 +1,39 @@
+Hima Teja Vankayalapati
+Professional Summary
+Cisco Software Automation Engineer (Apprentice) working on networking and Secure Firewall virtual test environments, with primary experience in Python, pyATS, ASAv, FTDv, FMCv, AWS, VMware, firewall testing, networking, and CI/CD. Secondary skills include Python Full Stack development: Python, JavaScript, SQL, FastAPI, Django, Django REST Framework, REST APIs, SQLAlchemy, Alembic, JWT, RBAC, React.js, HTML5, CSS3, MySQL, ChromaDB, RAG, embeddings, AI agents, and allowlisted tool calling.
+
+Skills
+Programming: Python, JavaScript, SQL.
+Backend: FastAPI, Django, Django REST Framework, REST APIs, SQLAlchemy, Alembic, JWT, RBAC.
+Frontend: React.js, HTML5, CSS3.
+Databases: MySQL, ChromaDB.
+GenAI and Agentic AI: AI Agents, Tool Calling, RAG, Embeddings, Google Gemini API, OpenAI API.
+Automation: pyATS, Python Test Automation, CI/CD Pipelines, pytest, Postman.
+Cloud and Virtualization: AWS, VMware.
+Networking and Security: CCNA Networking, TCP/IP, Routing and Switching, Cisco ASAv, FTDv, FMCv, Firewall Testing.
+Tools: Git, GitHub, GitHub Copilot, Codex, Claude, VS Code, Cursor.
+
+Professional Experience
+Company and location: Cisco Systems - Bangalore.
+Role: Software Automation Engineer (Apprenticeship).
+Duration: September 2026 - Present.
+Experience duration statement: The approved profile gives this Cisco role's start date and current status but does not provide an aggregate count of total professional experience years. Do not calculate or state a total career experience value from the available profile.
+Responsibilities: Manually deploy and validate virtual firewall test environments on AWS and VMware, and automate provisioning and teardown using Python and pyATS. Built AWS support in the test framework for Cisco ASAv, FTDv, and FMCv deployments, including infrastructure, manager, firewall, and endpoint setup. Automated AWS multi-AZ cluster and autoscale deployments using CloudFormation, Gateway Load Balancer, Lambda layers, and S3-hosted templates. Developed image workflows for converting and registering firewall images, handling snapshots, UEFI/Secure Boot, and common cloud deployment delays or capacity errors. Created pyATS tests that generate traffic and verify firewall behavior; improved test reliability with IPv6 coverage, cluster registration polling, boot diagnostics, and resource cleanup.
+Technology tags: Python, pyATS, Cisco ASAv, FTDv, FMCv, AWS, CloudFormation, Gateway Load Balancer, Lambda, S3, VMware, CI/CD, Git, IPv6, GenAI.
+
+Origin and Location
+Hima Teja's hometown or birthplace is not stated in the approved profile. Sree Rama Engineering College is in Tirupati, and Cisco Systems experience is based in Bangalore; these locations do not establish his hometown.
+
+Education
+Sree Rama Engineering College, Tirupati.
+Bachelor of Technology - Electronics and Communication Engineering.
+2022-2025. CGPA: 7.20.
+
+Projects
+AI Smart Food Ordering & Restaurant Assistant: GitHub repository https://github.com/himateja27/foodmanagement27. Full-stack restaurant ordering platform with FastAPI, React.js, MySQL 8, SQLAlchemy, and Alembic migrations in a layered router-service-repository architecture. AI agent powered by Google Gemini with allowlisted tool calling for live menu and availability lookups. Persisted order proposals require explicit user approval before an order is placed or cancelled. RAG pipeline includes document upload, parsing, chunking, Gemini embeddings, and ChromaDB retrieval with source citations. Security includes role-based access control, owner-level checks, Argon2 password hashing, and idempotency keys for safe order retries. Workflows include menu search, order placement, status tracking, and menu management with OpenAPI documentation. Validated with pytest, mocked AI calls, and a MySQL concurrency test preventing overselling. Built with GitHub Copilot.
+FactoryIQ - Manufacturing ERP System: React.js, Django REST Framework, MySQL, JWT. Role-based access control. Production tracking, inventory management, and quality assurance workflows.
+
+Certifications
+Python Full Stack Development - Vcube Software Solutions.
+Python & MySQL Training - Besant Technologies.
+Python Programming and MySQL - Infosys Springboard.

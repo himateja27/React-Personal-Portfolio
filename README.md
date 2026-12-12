@@ -1,132 +1,166 @@
 # React Personal Portfolio
 
-Modern, responsive portfolio website for **Hima Teja Vankayalapati** — Python Full Stack Developer (Django, DRF, React.js, MySQL).
+Modern, responsive portfolio for **Hima Teja Vankayalapati**, built with React and a separate FastAPI RAG backend for Teja AI.
 
 **Live demo:** [personal-portfolio-black-pi.vercel.app](https://react-personal-portfolio-blkf.vercel.app/)
 
 **Repository:** [github.com/himateja27/React-Personal-Portfolio](https://github.com/himateja27/React-Personal-Portfolio)
 
----
+## Architecture
 
-## Features
+- Frontend: React 17, React Router 6, React Bootstrap 5, and custom responsive CSS.
+- Pages: Home, About, Projects, Freelance, Resume, Experience, Internship, and Certifications.
+- Teja AI: floating React chat mounted globally in `src/App.js`.
+- Backend: FastAPI service in `backend/` with hosted Llama chat, retrieval, input limits, CORS, and admin-protected re-indexing.
+- Knowledge: approved profile text plus the existing resume PDF, chunked and embedded into persistent ChromaDB storage.
+- Deployment: the React app is a static frontend. The FastAPI service is a separate server-side service and must be deployed to a Python host.
 
-- Multi-page layout: Home, About, Projects, Resume, Internship, Certifications
-- Responsive design for mobile, tablet, and desktop
-- Dark / light theme toggle
-- Animated hero section with typing effect
-- Project showcase with GitHub links
-- Resume PDF download and preview
-- GitHub contribution calendar on About page
-- Contact form (mailto)
+## Frontend installation
 
----
-
-## Tech Stack
-
-| Layer | Technology |
-|-------|------------|
-| Frontend | React 17, React Router 6 |
-| UI | React Bootstrap 5, Custom CSS |
-| Effects | react-tsparticles, react-type-animation |
-| Other | react-github-calendar, react-icons |
-
----
-
-## Installation
-
-### Prerequisites
-
-- [Node.js](https://nodejs.org/) 16 or higher
-- [npm](https://www.npmjs.com/) 8 or higher
-
-### Steps
+Prerequisites: Node.js 16+ and npm 8+.
 
 ```bash
-# Clone the repository
-git clone https://github.com/himateja27/React-Personal-Portfolio.git
-cd React-Personal-Portfolio
-
-# Install dependencies
 npm install
-
-# Start development server
 npm start
 ```
 
-Open [http://localhost:3000](http://localhost:3000) in your browser.
+Open `http://localhost:3000`.
 
-See `requirements.txt` for dependency reference and version notes.
+Create a frontend environment file only when the API is hosted separately:
 
----
-
-## Available Scripts
-
-| Command | Description |
-|---------|-------------|
-| `npm start` | Run app in development mode |
-| `npm run build` | Create production build in `build/` |
-| `npm test` | Run tests |
-
----
-
-## Project Structure
-
-```
-React-Personal-Portfolio/
-├── public/
-│   └── media/              # Profile photo & resume PDF
-├── src/
-│   ├── components/
-│   │   ├── About/          # About page, skills, GitHub, contact
-│   │   ├── Home/           # Hero & home about section
-│   │   ├── Projects/       # Project cards
-│   │   ├── Resume/         # Resume page
-│   │   ├── Navbar.js
-│   │   ├── Footer.js
-│   │   └── ...
-│   ├── App.js              # Routes
-│   └── style.css           # Global styles
-├── package.json
-├── requirements.txt
-└── README.md
+```bash
+cp .env.example .env.local
 ```
 
----
+| Variable | Purpose |
+|---|---|
+| `REACT_APP_API_BASE_URL` | FastAPI base URL, ending in `/api` |
 
-## Customization
+## Backend installation
 
-Edit your information in these locations:
+Prerequisites: Python 3.11+ recommended.
 
-| Content | File(s) |
-|---------|---------|
-| Hero text & buttons | `src/components/Home/Home.js` |
-| About section on home | `src/components/Home/Home2.js` |
-| Full about page | `src/components/About/About.js` |
-| Projects | `src/components/Projects/Projects.js` |
-| Resume | `src/components/Resume/ResumeNew.js` |
-| Profile image | `public/media/profile.jpg` |
-| Resume PDF | `public/media/HimaTeja-FullStackDev (9).pdf` |
-| Social links | `src/components/Navbar.js`, `src/components/Footer.js` |
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r backend/requirements.txt
+cp backend/.env.example backend/.env
+```
 
----
+Run the API:
+
+```bash
+uvicorn backend.main:app --reload --port 8000
+```
+
+The frontend defaults to `http://localhost:8000/api` for local development.
+
+## Server environment variables
+
+Never commit the `.env` files or API keys.
+
+| Variable | Purpose |
+|---|---|
+| `GROQ_API_KEY` | Groq API key read only by the FastAPI server |
+| `GROQ_MODEL` | Groq Llama model ID; default `llama-3.3-70b-versatile` |
+| `GROQ_TIMEOUT_SECONDS` | Groq chat timeout; default 30 seconds |
+| `EMBEDDING_PROVIDER` | `sentence_transformers` or `openai` |
+| `EMBEDDING_MODEL` | Embedding model name |
+| `EMBEDDING_API_KEY` | Embedding provider key, only required for OpenAI-compatible embeddings |
+| `EMBEDDING_API_BASE` | OpenAI-compatible embeddings base URL |
+| `CHROMA_PERSIST_DIRECTORY` | Persistent ChromaDB directory |
+| `CHROMA_COLLECTION` | Chroma collection name |
+| `RESUME_PDF_PATH` | Existing resume PDF path |
+| `APP_PROFILE_PATH` | Approved profile text path |
+| `ADMIN_INGEST_KEY` | Long random key protecting re-indexing |
+| `CORS_ORIGINS` | Comma-separated allowed frontend origins |
+
+The chat implementation uses Groq's OpenAI-compatible endpoint at `https://api.groq.com/openai/v1`. Set `GROQ_API_KEY` in the server environment and choose `GROQ_MODEL` from Llama models available to that Groq account. The default `llama-3.3-70b-versatile` is a Llama model, but availability can vary by account, region, or provider policy. The server never silently falls back to another model: it returns a safe provider error if the configured Llama model is unavailable or not accessible.
+
+For local development, set variables in `backend/.env` or export them before starting Uvicorn:
+
+```bash
+export GROQ_API_KEY="your-server-side-key"
+export GROQ_MODEL="llama-3.3-70b-versatile"
+export GROQ_TIMEOUT_SECONDS="30"
+uvicorn backend.main:app --reload --port 8000
+```
+
+Do not place these values in `.env.local`, CRA `REACT_APP_*` variables, frontend source, logs, or committed files.
+
+Groq inference and RAG embeddings are separate concerns. Embeddings default to the local `sentence-transformers/all-MiniLM-L6-v2` model, so a Groq key is not assumed to provide embeddings. Set `EMBEDDING_PROVIDER=openai` and configure `EMBEDDING_API_KEY`/`EMBEDDING_MODEL` only if using an external embedding provider. OpenAI-compatible embeddings are independent of Groq and require their own credentials.
+
+## Resume and knowledge source
+
+The original resume is already available at:
+
+`public/media/HimaTeja-FullStackDev (9).pdf`
+
+It is reused by the Resume page and Teja AI download action. Do not replace or fabricate it. If a different approved PDF is used, set `RESUME_PDF_PATH` and keep the public PDF URL in `src/components/Resume/ResumeNew.js` and `src/components/TejaAI.js` consistent.
+
+Approved profile facts are maintained in `backend/profile.txt`. Update this file only after a factual source is approved.
+
+## Ingestion and re-indexing
+
+Local CLI:
+
+```bash
+source .venv/bin/activate
+python backend/ingest.py
+```
+
+Protected API re-index:
+
+```bash
+curl -X POST http://localhost:8000/api/ai/admin/reindex/ \
+  -H "X-Admin-Key: $ADMIN_INGEST_KEY"
+```
+
+The ingestion command extracts PDF text, chunks it, records document/section/page metadata, embeds it, and replaces the configured Chroma collection. Chat requests reuse the stored index and do not regenerate embeddings.
+
+## API
+
+- `POST /api/ai/chat/` — visitor message and grounded answer with sources.
+- `POST /api/ai/admin/reindex/` — protected knowledge index update.
+- `GET /api/ai/health/` — index and provider configuration status, without provider secrets.
+
+## Available frontend checks
+
+| Command | Purpose |
+|---|---|
+| `npm start` | Run React locally |
+| `npm run build` | Create optimized static build |
+| `npm test -- --watchAll=false` | Run React tests once |
 
 ## Deployment
 
-Build for production:
+### Frontend
 
 ```bash
 npm run build
 ```
 
-Deploy the `build` folder to [Vercel](https://vercel.com/), [Netlify](https://www.netlify.com/), or any static host.
+Deploy `build/` to Vercel, Netlify, or another static host. Set `REACT_APP_API_BASE_URL` to the deployed FastAPI `/api` base before building. Configure the static host to return `index.html` for React Router routes.
 
----
+### Backend
 
-## License
+Deploy `backend/` to a Python host that supports persistent storage, for example a container service or managed FastAPI platform. Set environment variables in the host secret manager, mount or configure persistent disk for ChromaDB, upload the approved resume PDF, run ingestion after deployment, and restrict the admin key to server operators.
 
-Fork and modify for your own portfolio. Credit appreciated if you use this as a template.
+Configure `CORS_ORIGINS` with the exact deployed frontend origin. In the deployment host, add `GROQ_API_KEY`, `GROQ_MODEL`, `GROQ_TIMEOUT_SECONDS`, and `ADMIN_INGEST_KEY` as server-side secrets. Do not configure them with `REACT_APP_*` names or place them in source files. If embeddings use OpenAI-compatible embeddings, add `EMBEDDING_API_KEY` as a separate server-side secret.
 
----
+To verify model access after deployment, use Groq's authenticated model-list endpoint or Groq Console model list. If the default model is not listed for the account, set `GROQ_MODEL` to another listed Llama model ID. Do not use a non-Llama model for this assistant unless that choice is explicitly approved.
+
+## Project structure
+
+```text
+public/media/                 # Existing profile and resume assets
+src/components/Experience.js  # Professional Experience page
+src/components/TejaAI.js      # Floating assistant UI
+backend/main.py               # FastAPI chat, health, and admin endpoints
+backend/ingest.py             # PDF/profile ingestion and ChromaDB index
+backend/profile.txt           # Approved non-PDF factual profile
+backend/.env.example          # Server variable names only
+```
 
 ## Author
 
